@@ -40,12 +40,14 @@ jobs:
           done
 
       - name: Build agent sheets
-        working-directory: sheets
+        # sheets/main.tex \input{sheets/a01-petra} etc. with paths relative
+        # to the project root, so compile from root (NOT from sheets/) and
+        # copy the resulting PDF.
         run: |
           set -eux
-          lualatex -interaction=nonstopmode -halt-on-error main.tex
-          lualatex -interaction=nonstopmode -halt-on-error main.tex
-          cp main.pdf ../out/sheets.pdf
+          lualatex -interaction=nonstopmode -halt-on-error sheets/main.tex
+          lualatex -interaction=nonstopmode -halt-on-error sheets/main.tex
+          cp main.pdf out/sheets.pdf
 
       - name: Upload build artefacts
         uses: actions/upload-artifact@v4
