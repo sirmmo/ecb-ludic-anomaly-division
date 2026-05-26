@@ -1,0 +1,287 @@
+% ============================================================
+% KILLING GAMES — META-COPERTINA
+% External Containment Bureau — Raccolta Scenari
+% ============================================================
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[paperwidth=210mm,paperheight=297mm,
+            top=0mm,bottom=0mm,left=0mm,right=0mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{courier}
+\usepackage{calc}
+
+\usetikzlibrary{calc, positioning, decorations.pathmorphing, patterns}
+
+\pagestyle{empty}
+
+% --- Palette ---
+\definecolor{bg}{RGB}{28, 28, 30}
+\definecolor{bgmid}{RGB}{40, 40, 44}
+\definecolor{gridcol}{RGB}{52, 52, 58}
+\definecolor{ecbred}{RGB}{185, 25, 25}
+\definecolor{ecbredark}{RGB}{110, 12, 12}
+\definecolor{ecbgray}{RGB}{130, 130, 138}
+\definecolor{ecblightgray}{RGB}{190, 190, 198}
+\definecolor{ecbwhite}{RGB}{232, 232, 238}
+
+\begin{document}
+
+% Pagina = un unico TikZ che copre tutto il foglio
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm, shift={(current page.south west)}]
+ 
+
+% coordinate di riferimento: (0,0) = angolo in basso a sinistra
+% larghezza = 210mm, altezza = 297mm
+
+% ---- SFONDO ----
+\fill[bg] (0,0) rectangle (210,297);
+
+% ---- GRIGLIA ----
+\begin{scope}[opacity=0.15]
+  \foreach \x in {0,5,...,210} {
+    \draw[gridcol, line width=0.25pt] (\x,0) -- (\x,297);
+  }
+  \foreach \y in {0,5,...,297} {
+    \draw[gridcol, line width=0.25pt] (0,\y) -- (210,\y);
+  }
+\end{scope}
+
+% ---- BANDE LATERALI ----
+\fill[bgmid] (0,0) rectangle (8,297);
+\fill[bgmid] (202,0) rectangle (210,297);
+\draw[ecbred, line width=1.8pt] (8,0) -- (8,297);
+\draw[ecbred, line width=1.8pt] (202,0) -- (202,297);
+\draw[ecbgray, line width=0.4pt] (10,0) -- (10,297);
+\draw[ecbgray, line width=0.4pt] (200,0) -- (200,297);
+
+% ---- BANDA SUPERIORE ----
+\fill[bgmid] (0,270) rectangle (210,297);
+\draw[ecbred, line width=1.8pt] (0,270) -- (210,270);
+\draw[ecbgray, line width=0.4pt] (0,267) -- (210,267);
+
+% Testo banda superiore
+\node[anchor=west, text=ecbgray,
+      font=\fontsize{6}{6}\selectfont\ttfamily]
+  at (13,290) {EXTERNAL CONTAINMENT BUREAU --- DIVISIONE OPERAZIONI};
+\node[anchor=east, text=ecbred,
+      font=\fontsize{6}{6}\selectfont\ttfamily\bfseries]
+  at (197,290) {CLASSIFICAZIONE: ULTRAVIOLETTO};
+\node[anchor=west, text=ecbgray,
+      font=\fontsize{5.5}{5.5}\selectfont\ttfamily]
+  at (13,282) {RACCOLTA SCENARI --- ANOMALIE TIPO LUDICO --- 4 FASCICOLI --- ACCESSO RISTRETTO};
+\node[anchor=east, text=ecbgray,
+      font=\fontsize{5.5}{5.5}\selectfont\ttfamily]
+  at (197,282) {CODICE: ECB-KG-2024};
+\node[anchor=west, text=ecbgray, opacity=0.5,
+      font=\fontsize{5}{5}\selectfont\ttfamily]
+  at (13,274) {FORM ECB-COV-01 // NON FOTOCOPIARE // RESTITUIRE ALLA DIVISIONE OPERAZIONI SE TROVATO};
+
+% ---- BANDA INFERIORE ----
+\fill[bgmid] (0,0) rectangle (210,24);
+\draw[ecbred, line width=1.8pt] (0,24) -- (210,24);
+\draw[ecbgray, line width=0.4pt] (0,27) -- (210,27);
+
+\node[anchor=west, text=ecbgray,
+      font=\fontsize{6}{6}\selectfont\ttfamily]
+  at (13,17) {KILLING GAMES --- RACCOLTA OPERATIVA ANOMALIE LUDICHE};
+\node[anchor=east, text=ecbgray,
+      font=\fontsize{6}{6}\selectfont\ttfamily]
+  at (197,17) {ECB // ULTRAVIOLETTO // 4 FASCICOLI};
+\node[anchor=west, text=ecbgray, opacity=0.4,
+      font=\fontsize{5}{5}\selectfont\ttfamily]
+  at (13,8) {La riproduzione non autorizzata costituisce Violazione di Contenimento Classe 7.};
+
+% ---- ANGOLI DI REGISTRO ----
+\draw[ecbgray, line width=0.6pt, opacity=0.6]
+  (8,267) -- (8,270) -- (12,270);
+\draw[ecbgray, line width=0.6pt, opacity=0.6]
+  (202,267) -- (202,270) -- (198,270);
+\draw[ecbgray, line width=0.6pt, opacity=0.6]
+  (8,27) -- (8,24) -- (12,24);
+\draw[ecbgray, line width=0.6pt, opacity=0.6]
+  (202,27) -- (202,24) -- (198,24);
+
+% ---- TITOLO KILLING ----
+\node[anchor=center, text=ecbwhite,
+      font=\fontsize{68}{68}\selectfont\ttfamily\bfseries]
+  at (105,232) {KILLING};
+
+% ---- TITOLO GAMES ----
+\node[anchor=center, text=ecbred,
+      font=\fontsize{74}{74}\selectfont\ttfamily\bfseries]
+  at (105,210) {GAMES};
+
+% Linee triple sotto il titolo
+\draw[ecbgray, line width=0.4pt, opacity=0.4] (15,198) -- (195,198);
+\draw[ecbred,  line width=2.0pt]              (35,195) -- (175,195);
+\draw[ecbgray, line width=0.4pt, opacity=0.4] (15,192) -- (195,192);
+
+% Sottotitolo
+\node[anchor=center, text=ecbgray,
+      font=\fontsize{7.5}{7.5}\selectfont\ttfamily]
+  at (105,186) {RACCOLTA OPERATIVA --- ANOMALIE DI TIPO LUDICO};
+\node[anchor=center, text=ecbgray, opacity=0.5,
+      font=\fontsize{6}{6}\selectfont\ttfamily]
+  at (105,180) {Quattro scenari one-shot per External Containment Bureau (Forged in the Dark)};
+
+% ---- SIGILLO CENTRALE ----
+\begin{scope}[shift={(105,135)}]
+
+  % Alone rosso esterno
+  \foreach \r/\op in {38/0.04, 35/0.07, 32/0.11} {
+    \fill[ecbred, opacity=\op] (0,0) circle (\r mm);
+  }
+
+  % Anello esterno doppio
+  \draw[ecbgray, line width=0.7pt, opacity=0.45] (0,0) circle (30mm);
+  \draw[ecbgray, line width=0.25pt, opacity=0.25] (0,0) circle (32mm);
+
+  % Testo circolare
+  \foreach \angle/\letter in {
+    90/E,75/X,60/T,45/E,30/R,15/N,0/A,345/L,
+    315/C,300/O,285/N,270/T,255/A,240/I,225/N,
+    210/M,195/E,180/N,165/T,150/B,135/U,120/R,105/E
+  } {
+    \node[rotate=\angle-90, text=ecbgray, opacity=0.45,
+          font=\fontsize{4.5}{4.5}\selectfont\ttfamily]
+      at (\angle:28.5mm) {\letter};
+  }
+
+  % Esagono (dado)
+  \draw[ecbgray, line width=1.0pt, opacity=0.65]
+    (0:24mm) -- (60:24mm) -- (120:24mm) --
+    (180:24mm) -- (240:24mm) -- (300:24mm) -- cycle;
+
+  % Raggi dal centro ai vertici
+  \foreach \a in {0,60,120,180,240,300} {
+    \draw[ecbgray, line width=0.25pt, opacity=0.2]
+      (0,0) -- (\a:24mm);
+  }
+
+  % Cerchio interno riempito
+  \fill[bgmid] (0,0) circle (18.5mm);
+  \draw[ecbred, line width=1.4pt] (0,0) circle (18.5mm);
+  \draw[ecbgray, line width=0.35pt, opacity=0.55] (0,0) circle (17mm);
+
+  % Triangolo ECB
+  \fill[ecbred, opacity=0.12]
+    (-11mm,-10mm) -- (11mm,-10mm) -- (0,11mm) -- cycle;
+  \draw[ecbred, line width=1.6pt]
+    (-11mm,-10mm) -- (11mm,-10mm) -- (0,11mm) -- cycle;
+
+  % Rombo centrale
+  \fill[ecbwhite, opacity=0.92]
+    (0,-0.5mm) -- (2.8mm,3.5mm) -- (0,7.5mm) -- (-2.8mm,3.5mm) -- cycle;
+
+  % Sei punti del dado
+  \foreach \a in {30,90,150,210,270,330} {
+    \fill[ecbgray, opacity=0.55] (\a:13.5mm) circle (0.7mm);
+  }
+
+  % Tacche cardinali
+  \foreach \a in {0,90,180,270} {
+    \draw[ecbred, line width=1.0pt] (\a:18.5mm) -- (\a:21mm);
+    \draw[ecbgray, line width=0.4pt, opacity=0.4] (\a:21mm) -- (\a:23mm);
+  }
+  \foreach \a in {30,60,120,150,210,240,300,330} {
+    \draw[ecbgray, line width=0.4pt, opacity=0.3] (\a:18.5mm) -- (\a:20mm);
+  }
+
+  % Croce di mira
+  \draw[ecbred, line width=0.5pt, opacity=0.35]
+    (-3mm,-5.5mm) -- (3mm,-5.5mm);
+  \draw[ecbred, line width=0.5pt, opacity=0.35]
+    (0,-8mm) -- (0,-3mm);
+  \draw[ecbred, line width=0.3pt, opacity=0.25]
+    (0,-5.5mm) circle (1.8mm);
+
+  % Label sotto sigillo
+  \node[anchor=north, text=ecbgray, opacity=0.6,
+        font=\fontsize{5.5}{5.5}\selectfont\ttfamily]
+    at (0,-20mm) {ECB-SIG-KG --- RACCOLTA ANOMALIE LUDICHE};
+
+\end{scope}
+
+% ---- STAMP REDACTED MATERIAL ----
+% Immagine posizionata sopra il sigillo, leggermente ruotata
+\node[anchor=center, rotate=-8, opacity=0.82]
+  at (105,155) {%
+    \includegraphics[width=88mm]{redacted_stamp}%
+  };
+
+% ---- LISTA SCENARI ----
+\draw[ecbgray, line width=0.4pt, opacity=0.5] (15,82) -- (195,82);
+\node[anchor=west, text=ecbgray,
+      font=\fontsize{6.5}{6.5}\selectfont\ttfamily]
+  at (15,78) {FASCICOLI INCLUSI:};
+\draw[ecbgray, line width=0.25pt, opacity=0.3] (15,74) -- (195,74);
+
+% Scenario 1
+\fill[ecbred, opacity=0.12] (15,64) rectangle (195,73);
+\node[anchor=west, text=ecbred,
+      font=\fontsize{7}{7}\selectfont\ttfamily\bfseries]
+  at (17,69) {ECB-20260412-1147};
+\node[anchor=west, text=ecbwhite,
+      font=\fontsize{7.5}{7.5}\selectfont\ttfamily]
+  at (55,69) {OP. L'ULTIMO TURNO};
+\node[anchor=east, text=ecbgray, opacity=0.7,
+      font=\fontsize{6.5}{6.5}\selectfont\ttfamily]
+  at (193,69) {[TI --- Loop Narrativo / Culto]};
+
+\draw[ecbgray, line width=0.25pt, opacity=0.25] (15,64) -- (195,64);
+
+% Scenario 2
+\node[anchor=west, text=ecbred,
+      font=\fontsize{7}{7}\selectfont\ttfamily\bfseries]
+  at (17,60) {ECB-20260412-1219};
+\node[anchor=west, text=ecbwhite,
+      font=\fontsize{7.5}{7.5}\selectfont\ttfamily]
+  at (55,60) {OP. IL RACCOLTO};
+\node[anchor=east, text=ecbgray, opacity=0.7,
+      font=\fontsize{6.5}{6.5}\selectfont\ttfamily]
+  at (193,60) {[Agricola --- Loop Ciclico / Accidentale]};
+
+\draw[ecbgray, line width=0.25pt, opacity=0.25] (15,55) -- (195,55);
+
+% Scenario 3
+\fill[ecbred, opacity=0.12] (15,46) rectangle (195,55);
+\node[anchor=west, text=ecbred,
+      font=\fontsize{7}{7}\selectfont\ttfamily\bfseries]
+  at (17,51) {ECB-20260412-1331};
+\node[anchor=west, text=ecbwhite,
+      font=\fontsize{7.5}{7.5}\selectfont\ttfamily]
+  at (55,51) {OP. IL FRONTE NON SI SPOSTA};
+\node[anchor=east, text=ecbgray, opacity=0.7,
+      font=\fontsize{6.5}{6.5}\selectfont\ttfamily]
+  at (193,51) {[Risiko --- Entit\`a Parassita]};
+
+\draw[ecbgray, line width=0.25pt, opacity=0.25] (15,46) -- (195,46);
+
+% Scenario 4
+\node[anchor=west, text=ecbred,
+      font=\fontsize{7}{7}\selectfont\ttfamily\bfseries]
+  at (17,42) {ECB-20260412-1445};
+\node[anchor=west, text=ecbwhite,
+      font=\fontsize{7.5}{7.5}\selectfont\ttfamily]
+  at (55,42) {OP. IL PIANETA NON \`E PRONTO};
+\node[anchor=east, text=ecbgray, opacity=0.7,
+      font=\fontsize{6.5}{6.5}\selectfont\ttfamily]
+  at (193,42) {[TM --- ERS Tipo 3 / Convinzione]};
+
+\draw[ecbgray, line width=0.4pt, opacity=0.5] (15,37) -- (195,37);
+
+% ---- WATERMARK CLASSIFIED (quasi invisibile) ----
+\begin{scope}[opacity=0.035, rotate=22, shift={(30mm,20mm)}]
+  \node[text=ecbred,
+        font=\fontsize{100}{100}\selectfont\ttfamily\bfseries]
+    at (60mm,40mm) {CLASSIFIED};
+\end{scope}
+
+\end{tikzpicture}
+
+\end{document}

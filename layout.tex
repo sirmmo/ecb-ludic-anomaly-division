@@ -1,0 +1,218 @@
+% ============================================================
+% LAYOUT.TEX — Macro Form 10-7X (versione italiana)
+% ============================================================
+
+% ---- INTESTAZIONE ----
+\noindent
+\begin{minipage}[t]{0.68\linewidth}
+  \begin{minipage}[t]{0.18\linewidth}
+    \fontsize{7}{7}\selectfont\bfseries MODULO\\
+    {\fontsize{22}{22}\selectfont\bfseries 10-7X}
+  \end{minipage}%
+  \hspace{4pt}%
+  \begin{minipage}[t]{0.78\linewidth}
+    \fontsize{7}{7}\selectfont\color{ecbgray}
+    Ufficio Elaborazione Accettazioni --- External Containment Bureau\\
+    {\fontsize{16}{16}\selectfont\bfseries\color{ecbblack} Registro Professionale Agente}
+  \end{minipage}
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.28\linewidth}
+  \raggedleft
+  \begin{tikzpicture}[scale=0.6]
+    \draw[ecbblack, line width=1.5pt] (0,0) circle (1.5cm);
+    \draw[ecbblack, line width=0.8pt] (0,0) circle (1.2cm);
+    \fill[ecbblack] (-0.8,-0.85) -- (0.8,-0.85) -- (0,0.85) -- cycle;
+    \fill[white] (-0.18,-0.1) -- (0.18,-0.1) -- (0,0.32) -- cycle;
+    \node[text=ecbgray, font=\tiny\bfseries] at (0,-1.62) {Collido};
+    \node[text=ecbgray, font=\tiny, rotate=38] at (-1.05,0.55) {Investigo};
+    \node[text=ecbgray, font=\tiny, rotate=-38] at (1.05,0.55) {Obscuro};
+  \end{tikzpicture}
+\end{minipage}
+
+\vspace{3pt}
+\noindent\color{ecbblack}\rule{\linewidth}{1.2pt}
+\vspace{4pt}
+
+% ---- DATI IDENTITA ----
+\sectionhead{Dati Identit\`a}
+
+\noindent
+\fieldbox[0.48\linewidth]{Nome Completo}{\AgentName}%
+\hfill%
+\fieldbox[0.18\linewidth]{Matricola}{\AgentID}%
+\hfill%
+\fieldbox[0.28\linewidth]{Nome in Codice}{\AgentCodename}
+
+\vspace{5pt}
+\noindent
+\fieldlabel{Pronomi}\quad
+\ifthenelse{\equal{\AgentPronouns}{They/Them}}{%
+  \checkedbox
+}{\checkbox}\ {\small Loro / Loro}\quad
+\ifthenelse{\equal{\AgentPronouns}{He/Him}}{%
+  \checkedbox
+}{\checkbox}\ {\small Lui / Lui}\quad
+\ifthenelse{\equal{\AgentPronouns}{She/Her}}{%
+  \checkedbox
+}{\checkbox}\ {\small Lei / Lei}
+
+\vspace{5pt}
+\noindent
+\fieldbox[0.47\linewidth]{Background}{\AgentBG}%
+\hfill%
+\fieldbox[0.47\linewidth]{Specializzazione}{\AgentSpec}
+
+\vspace{6pt}
+
+% ---- DATI PROFESSIONALI ----
+\sectionhead{Dati Professionali}
+
+\noindent
+\begin{minipage}[t]{0.30\linewidth}
+  \fieldlabel{Divisione Attuale}\\[2pt]
+  \fieldvalue{\AgentDept}\\[2pt]
+  \rule{\linewidth}{0.4pt}\\[6pt]
+  \fieldlabel{Abilit\`a Speciale}\\[2pt]
+  {\fontsize{7.5}{9.5}\selectfont \AgentAbility}
+\end{minipage}%
+\hspace{6pt}%
+\begin{minipage}[t]{0.32\linewidth}
+  \fieldlabel{Dotazione Standard}\\[2pt]
+  {\fontsize{8}{10}\selectfont
+  1.\ \StdA\\
+  2.\ \StdB\\
+  3.\ \StdC\\
+  4.\ \StdD\\
+  5.\ \StdE}\\[4pt]
+  \fieldlabel{Dotazione Speciale}\\[2pt]
+  {\fontsize{8}{10}\selectfont
+  1.\ \SpeA\\
+  2.\ \SpeB\\
+  3.\ \SpeC}
+\end{minipage}%
+\hspace{6pt}%
+\begin{minipage}[t]{0.30\linewidth}
+  \fieldlabel{Encomi}\ \ \fieldlabel{Richiami}\\[2pt]
+  \checkboxfilled{5}{\Commend}\quad\checkboxfilled{5}{\Reprimand}\\[5pt]
+  \fieldlabel{Modulistica}\\[2pt]
+  \checkboxfilled{5}{\Paperwork}\\[5pt]
+  \fieldlabel{Trasferimenti Divisione}\\[2pt]
+  {\fontsize{7.5}{9.5}\selectfont
+  1.\ \TransA\\
+  2.\ \TransB\\
+  3.\ \TransC\\
+  4.\ \TransD\\
+  5.\ \TransE}
+\end{minipage}
+
+\vspace{6pt}
+
+% ---- DATI PARANORMALI + DATI SUPPLEMENTARI ----
+\noindent
+\begin{minipage}[t]{0.52\linewidth}
+
+  \sectionhead{Dati Paranormali}
+
+  \noindent\fieldlabel{Risonanza}\ \ \fieldlabel{Livello Potere}\\[3pt]
+  \checkboxfilled{6}{\ResBoxes}\quad\quad\checkboxfilled{4}{\PowerLevel}
+
+  \vspace{4pt}
+  \noindent\fieldlabel{Potere / Descrizione}\hfill\fieldlabel{Certificato?}
+
+  \vspace{3pt}
+  \noindent\begin{minipage}[t]{0.80\linewidth}
+    {\fontsize{7}{7}\selectfont\bfseries\color{ecbgray} 1}\quad
+    {\fontsize{8}{10}\selectfont \PowOne}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{0.12\linewidth}
+    \ifthenelse{\equal{\PowOneCert}{1}}{\checkedbox}{\checkbox}
+  \end{minipage}
+
+  \vspace{3pt}\noindent\color{ecblightgray}\rule{\linewidth}{0.3pt}\vspace{3pt}
+
+  \noindent\begin{minipage}[t]{0.80\linewidth}
+    {\fontsize{7}{7}\selectfont\bfseries\color{ecbgray} 2}\quad
+    {\fontsize{8}{10}\selectfont \PowTwo}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{0.12\linewidth}
+    \ifthenelse{\equal{\PowTwoCert}{1}}{\checkedbox}{\checkbox}
+  \end{minipage}
+
+  \vspace{3pt}\noindent\color{ecblightgray}\rule{\linewidth}{0.3pt}\vspace{3pt}
+
+  \noindent\begin{minipage}[t]{0.80\linewidth}
+    {\fontsize{7}{7}\selectfont\bfseries\color{ecbgray} 3}\quad
+    {\fontsize{8}{10}\selectfont \PowThree}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{0.12\linewidth}
+    \ifthenelse{\equal{\PowThreeCert}{1}}{\checkedbox}{\checkbox}
+  \end{minipage}
+
+  \vspace{3pt}\noindent\color{ecblightgray}\rule{\linewidth}{0.3pt}\vspace{3pt}
+
+  \noindent\begin{minipage}[t]{0.80\linewidth}
+    {\fontsize{7}{7}\selectfont\bfseries\color{ecbgray} 4}\quad
+    {\fontsize{8}{8}\selectfont\color{ecbgray} \PowFour}
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[t]{0.12\linewidth}
+    {\fontsize{7}{7}\selectfont\color{ecbgray} [N/D]}
+  \end{minipage}
+
+  \vspace{5pt}
+  \noindent\color{ecblightgray}\rule{\linewidth}{0.3pt}\vspace{4pt}
+
+  \noindent\fieldlabel{Teorie della Cospirazione}\\[3pt]
+  {\fontsize{8}{10}\selectfont
+  1.\ \ConsOne\\[1pt]
+  2.\ \ConsTwo\\[1pt]
+  3.\ \ConsThree\\[1pt]
+  4.\ \ConsFour}
+
+\end{minipage}%
+\hspace{8pt}%
+\begin{minipage}[t]{0.44\linewidth}
+
+  \sectionhead{Dati Supplementari}
+
+  \noindent\fieldlabel{Contatti}
+
+  \vspace{3pt}
+  \noindent{\fontsize{7}{7}\selectfont\bfseries 1.\ RESPONSABILE DIVISIONE}\\[2pt]
+  \fieldbox[\linewidth]{Nome}{\DeptHeadName}\\[3pt]
+  \fieldbox[0.45\linewidth]{Aspetto}{\DeptHeadLook}%
+  \hfill%
+  \fieldbox[0.45\linewidth]{Pronomi}{\DeptHeadPron}
+
+  \vspace{5pt}
+  \noindent{\fontsize{7}{7}\selectfont\bfseries 2.\ CONTATTO POSITIVO}\\[2pt]
+  \fieldbox[\linewidth]{Nome}{\PosName}\\[3pt]
+  \fieldbox[0.45\linewidth]{Aspetto}{\PosLook}%
+  \hfill%
+  \fieldbox[0.45\linewidth]{Pronomi}{\PosPron}
+
+  \vspace{5pt}
+  \noindent{\fontsize{7}{7}\selectfont\bfseries 3.\ CONTATTO NEGATIVO}\\[2pt]
+  \fieldbox[\linewidth]{Nome}{\NegName}\\[3pt]
+  \fieldbox[0.45\linewidth]{Aspetto}{\NegLook}%
+  \hfill%
+  \fieldbox[0.45\linewidth]{Pronomi}{\NegPron}
+
+  \vspace{5pt}
+  \noindent\fieldlabel{Note Varie}\\[3pt]
+  {\fontsize{7.5}{10}\selectfont \MiscNotes}
+
+\end{minipage}
+
+\vspace{6pt}
+\noindent\color{ecblightgray}\rule{\linewidth}{0.4pt}
+\vspace{2pt}
+
+\noindent{\fontsize{6}{6}\selectfont\color{ecbgray}
+SE \`E NECESSARIO SPAZIO AGGIUNTIVO, UTILIZZARE IL MODULO 10-8X.\hfill
+CLASSIFICAZIONE: \textbf{ULTRAVIOLETTO} --- OPERAZIONE: L'ULTIMO TURNO NON ARRIVA MAI
+}

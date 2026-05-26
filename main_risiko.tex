@@ -1,0 +1,85 @@
+% ============================================================
+% EXTERNAL CONTAINMENT BUREAU
+% OPERAZIONE: IL FRONTE NON SI SPOSTA MAI
+% Livello di Classificazione: ULTRAVIOLETTO
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[italian,english]{babel}
+\usepackage{courier}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[activate=false]{microtype}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{hyperref}
+
+\tcbuselibrary{skins, breakable}
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm, headheight=40pt}
+
+\definecolor{ecbred}{RGB}{180, 20, 20}
+\definecolor{ecbgray}{RGB}{80, 80, 80}
+\definecolor{ecblightgray}{RGB}{220, 220, 220}
+\definecolor{ecbdarkbg}{RGB}{15, 15, 15}
+\definecolor{redactblack}{RGB}{10, 10, 10}
+\definecolor{stampred}{RGB}{160, 10, 10}
+\definecolor{warningamber}{RGB}{210, 130, 0}
+
+\renewcommand{\familydefault}{\ttdefault}
+
+\newcommand{\redact}[1]{%
+  \colorbox{redactblack}{\textcolor{redactblack}{\texttt{#1}}}%
+}
+
+\newcommand{\timbro}{%
+  \begin{tikzpicture}[overlay, remember picture]
+    \node[rotate=25, text=stampred, opacity=0.10,
+          font=\fontsize{55}{55}\bfseries\ttfamily]
+          at (current page.center) {CLASSIFICATO};
+  \end{tikzpicture}%
+}
+
+\titleformat{\section}{\large\bfseries\ttfamily\color{ecbred}}{\thesection.}{0.5em}{}[{\color{ecbred}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\ttfamily\color{ecbgray}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\ttfamily\color{ecbgray}}{\thesubsubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\ttfamily\color{ecbgray} ECB // OPERAZIONE: IL FRONTE NON SI SPOSTA MAI}
+\fancyhead[R]{\scriptsize\ttfamily\color{ecbred} CLASSIFICAZIONE: ULTRAVIOLETTO}
+\fancyfoot[C]{\scriptsize\ttfamily\color{ecbgray} Pagina \thepage\ --- Riproduzione non autorizzata: Violazione di Contenimento Classe 7}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\tcbset{briefingbox/.style={breakable, colback=ecbdarkbg, colframe=ecbred, coltext=white, coltitle=white, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=ecbred, colframe=ecbred}, boxrule=1pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+\tcbset{gmbox/.style={breakable, colback=yellow!8, colframe=warningamber, coltext=black, coltitle=warningamber, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=warningamber!20, colframe=warningamber}, boxrule=1pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+\tcbset{docbox/.style={breakable, colback=white, colframe=ecbgray, coltext=black, coltitle=ecbgray, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=ecblightgray, colframe=ecbgray}, boxrule=0.6pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+\tcbset{anomalybox/.style={breakable, colback=ecbred!8, colframe=ecbred, coltext=black, coltitle=ecbred, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=ecbred!20, colframe=ecbred}, boxrule=1pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+
+\newcommand{\bureauline}{\noindent\color{ecbred}\rule{\linewidth}{0.6pt}\vspace{4pt}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\input{risiko/00-copertina-ris}
+\newpage
+\input{risiko/01-manuale-gm-ris}
+\newpage
+\input{risiko/02-personaggi-ris}
+\newpage
+\input{risiko/03-handout-ris}
+
+\end{document}

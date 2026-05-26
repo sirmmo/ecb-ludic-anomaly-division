@@ -1,0 +1,195 @@
+% ============================================================
+% EXTERNAL CONTAINMENT BUREAU
+% OPERAZIONE: L'ULTIMO TURNO NON ARRIVA MAI
+% Livello di Classificazione: ULTRAVIOLETTO
+% ============================================================
+
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[italian,english]{babel}
+\usepackage{courier}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{hyperref}
+
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+\usepackage[activate=false]{microtype}
+\usepackage{calc}
+\usepackage{ifthen}
+
+\tcbuselibrary{skins, breakable}
+
+\geometry{top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm, headheight=40pt}
+
+\definecolor{ecbred}{RGB}{180, 20, 20}
+\definecolor{ecbgray}{RGB}{80, 80, 80}
+\definecolor{ecblightgray}{RGB}{220, 220, 220}
+\definecolor{ecbdarkbg}{RGB}{15, 15, 15}
+\definecolor{redactblack}{RGB}{10, 10, 10}
+\definecolor{stampred}{RGB}{160, 10, 10}
+\definecolor{warningamber}{RGB}{210, 130, 0}
+
+\renewcommand{\familydefault}{\ttdefault}
+
+\newcommand{\redact}[1]{%
+  \colorbox{redactblack}{\textcolor{redactblack}{\texttt{#1}}}%
+}
+
+\newcommand{\timbro}{%
+  \begin{tikzpicture}[overlay, remember picture]
+    \node[rotate=25, text=stampred, opacity=0.10,
+          font=\fontsize{55}{55}\bfseries\ttfamily]
+          at (current page.center) {CLASSIFICATO};
+  \end{tikzpicture}%
+}
+
+
+
+% ============================================================
+% EXTERNAL CONTAINMENT BUREAU
+% FORM 10-7X — AGENT PROFESSIONAL RECORD
+% Schede Pre-Compilate — Operazione: L'Ultimo Turno Non Arriva Mai
+% ============================================================
+
+
+
+\geometry{top=1.2cm, bottom=1.2cm, left=1.5cm, right=1.5cm}
+
+% --- Colori ---
+\definecolor{ecbred}{RGB}{180, 20, 20}
+\definecolor{ecbblack}{RGB}{15, 15, 15}
+\definecolor{ecbgray}{RGB}{100, 100, 100}
+\definecolor{ecblightgray}{RGB}{230, 230, 230}
+\definecolor{ecbdarkgray}{RGB}{50, 50, 50}
+\definecolor{fieldgray}{RGB}{245, 245, 245}
+\definecolor{resonancered}{RGB}{200, 30, 30}
+
+% --- Font sans-serif per la scheda (più leggibile stampata) ---
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Nessun numero di pagina
+\pagestyle{empty}
+
+% --- Comandi utility ---
+\newcommand{\fieldlabel}[1]{%
+  {\fontsize{6}{6}\selectfont\bfseries\color{ecbgray}\MakeUppercase{#1}}%
+}
+\newcommand{\fieldvalue}[1]{%
+  {\fontsize{9}{11}\selectfont #1}%
+}
+\newcommand{\sectionhead}[1]{%
+  \noindent{\fontsize{8}{8}\selectfont\bfseries\MakeUppercase{#1}}%
+  \vspace{1pt}\par%
+  \noindent\color{ecbblack}\rule{\linewidth}{0.8pt}\vspace{3pt}\par%
+}
+
+% Casella tick
+\newcommand{\checkbox}{%
+  \tikz[baseline=-1pt]\draw[ecbgray, line width=0.6pt] (0,0) rectangle (8pt,8pt);%
+}
+% Casella tick compilata
+\newcommand{\checkedbox}{%
+  \tikz[baseline=-1pt]{
+    \draw[ecbgray, line width=0.6pt] (0,0) rectangle (8pt,8pt);
+    \draw[ecbblack, line width=1pt] (1pt,1pt) -- (7pt,7pt);
+    \draw[ecbblack, line width=1pt] (7pt,1pt) -- (1pt,7pt);
+  }%
+}
+% Fila di N caselle
+\newcommand{\checkboxrow}[1]{%
+  \foreach \i in {1,...,#1}{\checkbox\hspace{2pt}}%
+}
+% Fila con N caselle di cui M compilate
+\newcommand{\checkboxfilled}[2]{%
+  \foreach \i in {1,...,#1}{%
+    \ifthenelse{\i > #2}{\checkbox}{\checkedbox}\hspace{2pt}%
+  }%
+}
+
+% --- Campo con linea sottostante ---
+\newcommand{\fieldline}[2][3cm]{%
+  \parbox[t]{#1}{%
+    \fieldlabel{#2}\\[1pt]%
+    \rule{\linewidth}{0.4pt}%
+  }%
+}
+
+% --- Campo con contenuto ---
+\newcommand{\fieldbox}[3][3cm]{%
+  \parbox[t]{#1}{%
+    \fieldlabel{#2}\\[1pt]%
+    \fieldvalue{#3}\\[-3pt]%
+    \rule{\linewidth}{0.4pt}%
+  }%
+}
+
+% --- Macro scheda agente ---
+% Argomenti: nome, id, pronomi, bg, spec, dip, abilspec,
+%            std1-5, spe1-3, commend, reprimand, paperwork,
+%            transfer1-5, risonanza, powerlevel,
+%            pow1, pow2, pow3, pow4,
+%            constheory1-4,
+%            depthead-name, depthead-look, depthead-pronouns,
+%            pos-name, pos-look, pos-pronouns,
+%            neg-name, neg-look, neg-pronouns,
+%            misc
+
+\newcommand{\agentsheet}[1]{%
+  \input{sheets/#1}%
+  \newpage%
+}
+
+\titleformat{\section}{\large\bfseries\ttfamily\color{ecbred}}{\thesection.}{0.5em}{}[{\color{ecbred}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\ttfamily\color{ecbgray}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\ttfamily\color{ecbgray}}{\thesubsubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\ttfamily\color{ecbgray} ECB // OPERAZIONE: \redact{L'ULTIMO TURNO NON ARRIVA MAI}}
+\fancyhead[R]{\scriptsize\ttfamily\color{ecbred} CLASSIFICAZIONE: ULTRAVIOLETTO}
+\fancyfoot[C]{\scriptsize\ttfamily\color{ecbgray} Pagina \thepage\ --- Riproduzione non autorizzata: Violazione di Contenimento Classe 7}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\tcbset{briefingbox/.style={breakable, colback=ecbdarkbg, colframe=ecbred, coltext=white, coltitle=white, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=ecbred, colframe=ecbred}, boxrule=1pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+\tcbset{gmbox/.style={breakable, colback=yellow!8, colframe=warningamber, coltext=black, coltitle=warningamber, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=warningamber!20, colframe=warningamber}, boxrule=1pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+\tcbset{docbox/.style={breakable, colback=white, colframe=ecbgray, coltext=black, coltitle=ecbgray, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=ecblightgray, colframe=ecbgray}, boxrule=0.6pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+\tcbset{anomalybox/.style={breakable, colback=ecbred!8, colframe=ecbred, coltext=black, coltitle=ecbred, fonttitle=\bfseries\ttfamily\small, attach boxed title to top left={yshift=-2mm,xshift=4mm}, boxed title style={colback=ecbred!20, colframe=ecbred}, boxrule=1pt, left=6pt, right=6pt, top=12pt, bottom=6pt}}
+
+\newcommand{\bureauline}{\noindent\color{ecbred}\rule{\linewidth}{0.6pt}\vspace{4pt}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+
+
+\input{sheets/a01-petra}
+\newpage
+\input{sheets/a02-rodrigo}
+\newpage
+\input{sheets/a03-nadia}
+\newpage
+\input{sheets/a04-felix}
+\newpage
+\input{sheets/a05-ingrid}
+\newpage
+\input{sheets/a06-omar}
+
+\end{document}
+
+
