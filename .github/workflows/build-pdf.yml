@@ -1,0 +1,83 @@
+name: Build PDFs
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build root documents
+        # Each main_*.tex is a standalone article (own \documentclass).
+        # killing_games.tex is the operations manifesto, also standalone.
+        # We use lualatex (not pdflatex) because the source includes Unicode
+        # characters in the SCP-style classified-document text; LuaTeX accepts
+        # UTF-8 natively without per-character declarations.
+        run: |
+          set -eux
+          mkdir -p out
+          for src in \
+            main_ti.tex main_tm.tex main_agricola.tex main_risiko.tex \
+            killing_games.tex
+          do
+            echo "::group::compile $src"
+            lualatex -interaction=nonstopmode -halt-on-error "$src"
+            lualatex -interaction=nonstopmode -halt-on-error "$src"
+            cp "${src%.tex}.pdf" "out/${src%.tex}.pdf"
+            echo "::endgroup::"
+          done
+
+      - name: Build agent sheets
+        working-directory: sheets
+        run: |
+          set -eux
+          lualatex -interaction=nonstopmode -halt-on-error main.tex
+          lualatex -interaction=nonstopmode -halt-on-error main.tex
+          cp main.pdf ../out/sheets.pdf
+
+      - name: Upload build artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecb-pdfs
+          path: out/*.pdf
+          if-no-files-found: error
+
+      - name: Attach PDFs to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.pdf
+
+      - name: Publish to itch.io
+        if: github.event_name == 'release'
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -eux
+          apt-get update
+          apt-get install -y --no-install-recommends curl unzip
+          curl -sSL -o /tmp/butler.zip \
+            https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -o /tmp/butler.zip -d /usr/local/bin
+          chmod +x /usr/local/bin/butler
+          butler -V
+          # One channel per game + one for the manifesto + one for the sheets.
+          butler push out/main_ti.pdf         sirmmo/ecb-ludic-anomaly-division:ti        --userversion "$TAG"
+          butler push out/main_tm.pdf         sirmmo/ecb-ludic-anomaly-division:tm        --userversion "$TAG"
+          butler push out/main_agricola.pdf   sirmmo/ecb-ludic-anomaly-division:agricola  --userversion "$TAG"
+          butler push out/main_risiko.pdf     sirmmo/ecb-ludic-anomaly-division:risiko    --userversion "$TAG"
+          butler push out/killing_games.pdf   sirmmo/ecb-ludic-anomaly-division:manifesto --userversion "$TAG"
+          butler push out/sheets.pdf          sirmmo/ecb-ludic-anomaly-division:sheets    --userversion "$TAG"
